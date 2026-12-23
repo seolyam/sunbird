@@ -44,3 +44,9 @@ scenario!(counts_rules_that_do_not_compile, |app| {
    assert_eq!(app.toasts(), ["1 rule(s) have an invalid regex"]);
    assert_eq!(app.send("brb").as_deref(), Some("be right back"));
 });
+
+scenario!(skips_a_rule_with_nothing_to_find, |app| {
+   app.setting("rules").text(" =>oops\nbrb=>be right back");
+
+   assert_eq!(app.send("brb").as_deref(), Some("be right back"));
+});
